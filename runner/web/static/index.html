@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>Polyglot Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/"><span>P</span>POLYGLOT <i>LAB</i></a>
+    <div class="header-center">RUNTIME PERFORMANCE RESEARCH</div>
+    <div class="edition">EDITION 01<br>2026</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="index">01 / LABORATORY</div>
+      <h1>Сравнивайте<br><em>измерениями,</em><br>а не мнениями.</h1>
+      <p>Воспроизводимые эксперименты над одинаковыми сервисами на Go, Java и Python. Одна нагрузка, одна машина, единая методика.</p>
+      <div class="runtimes">
+        <span><i class="go"></i>GO 1.23</span><span><i class="java"></i>JAVA 21</span><span><i class="python"></i>PYTHON 3.12</span>
+      </div>
+    </section>
+    <section class="workspace">
+      <aside class="protocol">
+        <div class="section-label">ПРОТОКОЛ ЭКСПЕРИМЕНТА</div>
+        <form id="experimentForm">
+          <label>Название<input name="name" value="Базовое сравнение" maxlength="120"></label>
+          <label>Тип нагрузки
+            <select name="workload">
+              <option value="sort">Сортировка чисел</option>
+              <option value="hash">SHA-256 цепочка</option>
+              <option value="json">JSON-сериализация</option>
+            </select>
+          </label>
+          <div class="form-grid">
+            <label>Размер<input name="size" type="number" value="10000" min="100" max="100000"></label>
+            <label>Запросов<input name="requests" type="number" value="300" min="10" max="10000"></label>
+            <label>Конкуренция<input name="concurrency" type="number" value="20" min="1" max="500"></label>
+            <label>Прогрев<input name="warmup" type="number" value="20" min="1" max="1000"></label>
+          </div>
+          <fieldset><legend>Реализации</legend>
+            <label class="check"><input type="checkbox" name="targets" value="go" checked><span class="swatch go"></span><b>Go</b><small>net/http</small></label>
+            <label class="check"><input type="checkbox" name="targets" value="java" checked><span class="swatch java"></span><b>Java</b><small>Spring Boot</small></label>
+            <label class="check"><input type="checkbox" name="targets" value="python" checked><span class="swatch python"></span><b>Python</b><small>FastAPI</small></label>
+          </fieldset>
+          <button type="submit"><span>Запустить эксперимент</span><b>→</b></button>
+          <div id="formError" class="form-error"></div>
+        </form>
+      </aside>
+      <section class="results">
+        <div class="results-head">
+          <div><span class="section-label">РЕЗУЛЬТАТЫ</span><h2 id="resultTitle">Новый эксперимент</h2></div>
+          <div id="status" class="status idle"><i></i><span>Ожидает запуска</span></div>
+        </div>
+        <div id="emptyResult" class="empty-result">
+          <div class="target-lines"><i></i><i></i><i></i></div>
+          <b>Данные появятся здесь</b>
+          <p>Выберите параметры протокола и запустите исследование.</p>
+        </div>
+        <div id="resultContent" class="result-content hidden">
+          <div id="winner" class="winner"></div>
+          <div class="chart-wrap">
+            <div class="chart-title"><span>ПРОПУСКНАЯ СПОСОБНОСТЬ</span><small>запросов в секунду ↑</small></div>
+            <div id="throughputChart" class="bar-chart"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Реализация</th><th>RPS</th><th>Среднее</th><th>P50</th><th>P95</th><th>P99</th><th>Ошибки</th></tr></thead>
+              <tbody id="resultRows"></tbody>
+            </table>
+          </div>
+          <div id="conclusion" class="conclusion"></div>
+        </div>
+      </section>
+    </section>
+    <section class="history">
+      <div class="history-head"><div><span class="section-label">АРХИВ ИССЛЕДОВАНИЙ</span><h2>Последние эксперименты</h2></div><button id="refreshHistory">Обновить архив</button></div>
+      <div id="historyList" class="history-list"><div class="history-empty">Экспериментов пока нет</div></div>
+    </section>
+    <section class="method">
+      <div class="index">02 / METHODOLOGY</div>
+      <h2>Как читать<br>результаты</h2>
+      <div class="method-grid">
+        <article><span>01</span><h3>Прогрев</h3><p>До измерений каждый runtime получает серию запросов: JIT-компиляция и ленивые инициализации не искажают итог.</p></article>
+        <article><span>02</span><h3>Одинаковая работа</h3><p>Все реализации используют один алгоритм, фиксированный seed и одинаковый размер входных данных.</p></article>
+        <article><span>03</span><h3>Перцентили</h3><p>P95 и P99 показывают задержку медленного хвоста, которую среднее значение обычно скрывает.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>POLYGLOT BENCHMARK LAB</span><span>GO · JAVA · PYTHON</span><span>REPRODUCIBLE BY DESIGN</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
